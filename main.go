@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"fastbin/delete"
 	"fastbin/fetch"
 	"fastbin/upload"
@@ -30,7 +31,44 @@ Delete:
 $ curl -i -X DELETE http://localhost:3000/delete/secret
 HTTP/1.1 200 OK
 */
+
+type jsonFmt struct {
+	Err        string `json:"error"`
+	Key        string `json:"key"`
+	Secret     string `json:"secret"`
+	ServerAddr string `json:"serverAddr"`
+}
+
+func outputAndExit(serverAddr string, key string, secret string) {
+	isJson := false
+	for _, cmdline := range os.Args {
+		if cmdline == "-j" {
+			isJson = true
+			break
+		}
+	}
+	if isJson {
+		var jsonCont jsonFmt
+		jsonCont.ServerAddr = serverAddr
+		jsonCont.Key = key
+		jsonCont.Secret = secret
+		jsonForOutput, err := json.MarshalIndent(jsonCont, "ss", " ")
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+		fmt.Printf(string(jsonForOutput))
+		os.Exit(0)
+	} else {
+		fmt.Println("Upload Success!")
+		fmt.Println(serverAddr + "/" + key)
+		fmt.Println("Secret: " + secret)
+		os.Exit(0)
+	}
+}
+
 func main() {
+	stat, err := os.Stdin.Stat()
 	for i, cli := range os.Args {
 		// Check Server Addr
 		server := os.Getenv("FASTBIN_ADDR")
@@ -39,7 +77,7 @@ func main() {
 
 		}
 		// Check if stdin first.
-		stat, err := os.Stdin.Stat()
+
 		if err != nil {
 			slog.Error("Failed to get stdin stat: " + err.Error())
 			os.Exit(1)
@@ -56,13 +94,10 @@ func main() {
 				slog.Error("Upload failed: " + err.Error())
 				os.Exit(1)
 			}
-			fmt.Println("Upload Success!")
-			fmt.Println(serverAddr + "/" + key)
-			fmt.Println("Secret: " + secret)
-			os.Exit(0)
+			outputAndExit(serverAddr, key, secret)
 		}
 
-		if cli == "-h" || cli == "--help" || len(os.Args) == 1 {
+		if cli == "-h" || cli == "--help" || len(os.Args) == 1 && (stat.Mode()&os.ModeCharDevice) == 0 {
 			fmt.Println("	fastbin")
 			fmt.Println("		Yet Another CLI Client for https://github.com/jozsefsallai/fastbin-rewritten")
 			fmt.Println("		Usage: ", os.Args[0], " [Args] [file]")
@@ -71,7 +106,6 @@ func main() {
 			fmt.Println("           You should specify the server address with the environment variable FASTBIN_ADDR, default is http://localhost:3000")
 			fmt.Println()
 			fmt.Println("		e.g. echo \"Hello World\" | ", os.Args[0])
-			fmt.Println("		     ", os.Args[0], " -f file.txt")
 			fmt.Println("		     ", os.Args[0], " -f file.txt")
 			fmt.Println("		     ", os.Args[0], " -rm abcde")
 			fmt.Println("		     ", os.Args[0], " -c abcde")
@@ -146,10 +180,7 @@ func main() {
 					slog.Error("Upload failed: " + err.Error())
 					os.Exit(1)
 				}
-				fmt.Println("Upload Success!")
-				fmt.Println(serverAddr + "/" + key)
-				fmt.Println("Secret: " + secret)
-				os.Exit(0)
+				outputAndExit(serverAddr, key, secret)
 			}
 		}
 
@@ -166,10 +197,8 @@ func main() {
 				slog.Error("Upload failed: " + err.Error())
 				os.Exit(1)
 			}
-			fmt.Println("Upload Success!")
-			fmt.Println(serverAddr + "/" + key)
-			fmt.Println("Secret: " + secret)
-			os.Exit(0)
+			outputAndExit(serverAddr, key, secret)
+
 		}
 
 		// Delete a file with secret
@@ -180,7 +209,6 @@ func main() {
 				slog.Error("Delete failed: " + err.Error())
 				os.Exit(1)
 			}
-			fmt.Println("Delete Success!")
 			os.Exit(0)
 		}
 	}

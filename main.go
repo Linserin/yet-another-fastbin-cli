@@ -42,7 +42,7 @@ type jsonFmt struct {
 func outputAndExit(serverAddr string, key string, secret string) {
 	isJson := false
 	for _, cmdline := range os.Args {
-		if cmdline == "-j" {
+		if cmdline == "-j" || cmdline == "--json" {
 			isJson = true
 			break
 		}
@@ -52,7 +52,7 @@ func outputAndExit(serverAddr string, key string, secret string) {
 		jsonCont.ServerAddr = serverAddr
 		jsonCont.Key = key
 		jsonCont.Secret = secret
-		jsonForOutput, err := json.MarshalIndent(jsonCont, "ss", " ")
+		jsonForOutput, err := json.MarshalIndent(jsonCont, "", " ")
 		if err != nil {
 			fmt.Println(err)
 			os.Exit(1)
@@ -74,7 +74,6 @@ func main() {
 		server := os.Getenv("FASTBIN_ADDR")
 		if server == "" {
 			server = "http://localhost:3000"
-
 		}
 		// Check if stdin first.
 
@@ -111,11 +110,11 @@ func main() {
 			fmt.Println("		     ", os.Args[0], " -c abcde")
 			fmt.Println()
 			fmt.Println("	Args:")
-			fmt.Println("           -h, --help: Show this help message")
-			fmt.Println("           -d, --debug: Set log level as debug")
-			fmt.Println("           -f [file], Upload from a file.")
+			fmt.Println("           -h, --help: Show this help message.")
+			fmt.Println("           -f [file]: Upload from a file.")
+			fmt.Println("           -j or --json: Output as JSON.")
 			fmt.Println("           -rm [secret]: Delete the file with the given secret")
-			fmt.Println("           -c, Clone/Create a snippet with Text Editor, and then upload it to fastbin (vim/nano/...)")
+			fmt.Println("           -c: Clone/Create a snippet with Text Editor, and then upload it to fastbin (vim/nano/...)")
 			fmt.Println("               If left empty, will create a new empty snippet")
 			fmt.Println("	Repo Addr: https://github.com/Linserin/yet-another-fastbin-cli")
 			os.Exit(0)

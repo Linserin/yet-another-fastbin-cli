@@ -96,7 +96,7 @@ func main() {
 			outputAndExit(serverAddr, key, secret)
 		}
 
-		if cli == "-h" || cli == "--help" || len(os.Args) == 1 && (stat.Mode()&os.ModeCharDevice) == 0 {
+		if cli == "-h" || cli == "--help" || len(os.Args) == 1 {
 			fmt.Println("	fastbin")
 			fmt.Println("		Yet Another CLI Client for https://github.com/jozsefsallai/fastbin-rewritten")
 			fmt.Println("		Usage: ", os.Args[0], " [Args] [file]")

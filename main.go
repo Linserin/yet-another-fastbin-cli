@@ -83,7 +83,7 @@ func main() {
 		}
 		if (stat.Mode() & os.ModeCharDevice) == 0 {
 			slog.Debug("Reading from stdin")
-			fileContent, err := os.ReadFile("/dev/stdin")
+			fileContent, err := io.ReadAll(os.Stdin)
 			if err != nil {
 				slog.Error("Read from stdin failed: " + err.Error())
 				os.Exit(1)

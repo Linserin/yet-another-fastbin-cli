@@ -68,6 +68,13 @@ func outputAndExit(serverAddr string, key string, secret string) {
 }
 
 func main() {
+	// Log
+	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
+		Level: slog.LevelInfo,
+	}))
+	slog.SetDefault(logger)
+
+	// stdin Stat
 	stat, err := os.Stdin.Stat()
 	for i, cli := range os.Args {
 		// Check Server Addr
@@ -118,17 +125,6 @@ func main() {
 			fmt.Println("               If left empty, will create a new empty snippet")
 			fmt.Println("	Repo Addr: https://github.com/Linserin/yet-another-fastbin-cli")
 			os.Exit(0)
-		}
-		if cli == "-d" || cli == "--debug" {
-			logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
-				Level: slog.LevelDebug,
-			}))
-			slog.SetDefault(logger)
-		} else {
-			logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
-				Level: slog.LevelInfo,
-			}))
-			slog.SetDefault(logger)
 		}
 
 		// Clone a snippet with vipe

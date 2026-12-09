@@ -10,18 +10,18 @@
 
 		e.g. echo "Hello World" |  ./fastbin
 		      ./fastbin  -f file.txt
-		      ./fastbin  -f file.txt
 		      ./fastbin  -rm abcde
 		      ./fastbin  -c abcde
 
 	Args:
-           -h, --help: Show this help message
-           -d, --debug: Set log level as debug
-           -f [file], Upload from a file.
+           -h, --help: Show this help message.
+           -f [file]: Upload from a file.
+           -j or --json: Output as JSON.
            -rm [secret]: Delete the file with the given secret
-           -c, Clone/Create a snippet with Text Editor, and then upload it to fastbin (vim/nano/...)
+           -c: Clone/Create a snippet with Text Editor, and then upload it to fastbin (vim/nano/...)
                If left empty, will create a new empty snippet
 	Repo Addr: https://github.com/Linserin/yet-another-fastbin-cli
+
 
 ```
 ## Feature

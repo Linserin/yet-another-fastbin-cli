@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"encoding/json"
 	"fastbin/delete"
 	"fastbin/fetch"
@@ -170,6 +171,15 @@ func main() {
 					slog.Error("Failed to wait for vipe: " + err.Error())
 					os.Exit(1)
 				}
+				scanner := bufio.NewScanner(os.Stdin)
+				fmt.Print("Upload the edited content? (Y/n)")
+				if scanner.Scan() {
+					if scanner.Text() == "n" || scanner.Text() == "N" {
+						slog.Debug("Upload canceled by user")
+						os.Exit(0)
+					}
+				}
+
 				key, secret, serverAddr, err := upload.UploadFile(editedContent, server)
 				if err != nil {
 					slog.Error("Upload failed: " + err.Error())

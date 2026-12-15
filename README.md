@@ -1,5 +1,8 @@
 # Yet Another Fastbin Client
 
+[![Cross-platform build](https://github.com/Linserin/yet-another-fastbin-cli/actions/workflows/go.yml/badge.svg)](https://github.com/Linserin/yet-another-fastbin-cli/actions/workflows/go.yml)
+![Pull Requests Welcome](https://img.shields.io/badge/Pull_Requests-Welcome-blue)
+
 ```
 	fastbin
 		Yet Another CLI Client for https://github.com/jozsefsallai/fastbin-rewritten

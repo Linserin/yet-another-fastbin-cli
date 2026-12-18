@@ -29,6 +29,7 @@
 ```
 ## Feature
 - Use [vipe](https://joeyh.name/code/moreutils/) to clone a snippet from fastbin, edit it, and then upload it back to fastbin.
+![Clone Demo](https://github.com/Linserin/yet-another-fastbin-cli/blob/main/clone.gif?raw=true)
 
 Please install via:
 ```shell

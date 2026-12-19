@@ -119,17 +119,17 @@ func main() {
 			fmt.Println()
 			fmt.Println("	Args:")
 			fmt.Println("           -h, --help: Show this help message.")
-			fmt.Println("           -f [file]: Upload from a file.")
+			fmt.Println("           -f, --file [file]: Upload from a file.")
 			fmt.Println("           -j or --json: Output as JSON.")
 			fmt.Println("           -rm [secret]: Delete the file with the given secret")
-			fmt.Println("           -c: Clone/Create a snippet with Text Editor, and then upload it to fastbin (vim/nano/...)")
+			fmt.Println("           -c, --clone: Clone/Create a snippet with Text Editor, and then upload it to fastbin (vim/nano/...)")
 			fmt.Println("               If left empty, will create a new empty snippet")
 			fmt.Println("	Repo Addr: https://github.com/Linserin/yet-another-fastbin-cli")
 			os.Exit(0)
 		}
 
 		// Clone a snippet with vipe
-		if os.Args[i] == "-c" {
+		if os.Args[i] == "-c" || os.Args[i] == "--clone" {
 			slog.Debug("Clone a snippet")
 			if i+1 < len(os.Args) && os.Args[i+1] != "-s" && os.Args[i+1] != "--server" && os.Args[i+1] != "-rm" {
 				slog.Debug("Clone snippet with key: " + os.Args[i+1])
@@ -190,7 +190,7 @@ func main() {
 		}
 
 		// No stdin, check if file is provided
-		if i+1 < len(os.Args) && os.Args[i] == "-f" {
+		if i+1 < len(os.Args) && os.Args[i] == "-f" || os.Args[i] == "--file" {
 			slog.Debug("Upload from file: " + os.Args[i+1])
 			fileContent, err := os.ReadFile(os.Args[i+1])
 			if err != nil {

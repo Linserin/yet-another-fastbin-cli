@@ -3,8 +3,7 @@
 [![Cross-platform build](https://github.com/Linserin/yet-another-fastbin-cli/actions/workflows/go.yml/badge.svg)](https://github.com/Linserin/yet-another-fastbin-cli/actions/workflows/go.yml)
 ![Pull Requests Welcome](https://img.shields.io/badge/Pull_Requests-Welcome-blue)
 
-```
-	fastbin
+```	fastbin
 		Yet Another CLI Client for https://github.com/jozsefsallai/fastbin-rewritten
 		Usage:  ./fastbin  [Args] [file]
 		Or You can also use pipe to send data to fastbin
@@ -18,10 +17,10 @@
 
 	Args:
            -h, --help: Show this help message.
-           -f [file]: Upload from a file.
+           -f, --file [file]: Upload from a file.
            -j or --json: Output as JSON.
            -rm [secret]: Delete the file with the given secret
-           -c: Clone/Create a snippet with Text Editor, and then upload it to fastbin (vim/nano/...)
+           -c, --clone: Clone/Create a snippet with Text Editor, and then upload it to fastbin (vim/nano/...)
                If left empty, will create a new empty snippet
 	Repo Addr: https://github.com/Linserin/yet-another-fastbin-cli
 

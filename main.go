@@ -123,7 +123,8 @@ func main() {
 			fmt.Println("           -j or --json: Output as JSON.")
 			fmt.Println("           -rm [secret]: Delete the file with the given secret")
 			fmt.Println("           -c, --clone: Clone/Create a snippet with Text Editor, and then upload it to fastbin (vim/nano/...)")
-			fmt.Println("               If left empty, will create a new empty snippet")
+			fmt.Println("               If you pass a key after -c, it will fetch the snippet with that key and open it in the editor for editing.")
+			fmt.Println("               If you don't pass a key after -c, it will open an empty editor for you to create a new snippet.")
 			fmt.Println("	Repo Addr: https://github.com/Linserin/yet-another-fastbin-cli")
 			os.Exit(0)
 		}
@@ -131,7 +132,7 @@ func main() {
 		// Clone a snippet with vipe
 		if os.Args[i] == "-c" || os.Args[i] == "--clone" || len(os.Args) == 1 {
 			slog.Debug("Clone a snippet")
-			if i+1 < len(os.Args) && os.Args[i+1] != "-s" && os.Args[i+1] != "--server" && os.Args[i+1] != "-rm" {
+			if i+1 < len(os.Args) && os.Args[i+1] != "-f" && os.Args[i+1] != "--file" && os.Args[i+1] != "-rm" && os.Args[i+1] != "--clone" && os.Args[i+1] != "-c" && os.Args[i+1] != "-j" && os.Args[i+1] != "--json" {
 				slog.Debug("Clone snippet with key: " + os.Args[i+1])
 				key := os.Args[i+1]
 				fileContent, err := fetch.FetchFile(server, key, "")

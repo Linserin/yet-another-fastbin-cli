@@ -21,7 +21,7 @@
            -j or --json: Output as JSON.
            -rm [secret]: Delete the file with the given secret
            -c, --clone: Clone/Create a snippet with Text Editor, and then upload it to fastbin (vim/nano/...)
-               If left empty, will create a new empty snippet
+               If left empty, will create a new empty snippet. You can edit with your editor.
 	Repo Addr: https://github.com/Linserin/yet-another-fastbin-cli
 
 

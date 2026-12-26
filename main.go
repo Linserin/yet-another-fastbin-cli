@@ -129,7 +129,7 @@ func main() {
 		}
 
 		// Clone a snippet with vipe
-		if os.Args[i] == "-c" || os.Args[i] == "--clone" {
+		if os.Args[i] == "-c" || os.Args[i] == "--clone" || len(os.Args) == 1 {
 			slog.Debug("Clone a snippet")
 			if i+1 < len(os.Args) && os.Args[i+1] != "-s" && os.Args[i+1] != "--server" && os.Args[i+1] != "-rm" {
 				slog.Debug("Clone snippet with key: " + os.Args[i+1])
@@ -187,6 +187,42 @@ func main() {
 				}
 				outputAndExit(serverAddr, key, secret)
 			}
+			// User does not pass a key to that ready to be clone, just leave it empty then call vipe.
+			slog.Debug("User does not pass a key to that ready to be clone, just call vipe")
+			vipeCmd := exec.Command("vipe")
+			vipeStdout, err := vipeCmd.StdoutPipe()
+			if err != nil {
+				slog.Error("Failed to get vipe stdout: " + err.Error())
+				os.Exit(1)
+			}
+			if err := vipeCmd.Start(); err != nil {
+				slog.Error("Failed to start vipe: " + err.Error())
+				os.Exit(1)
+			}
+			editedContent, err := io.ReadAll(vipeStdout)
+			if err != nil {
+				slog.Error("Failed to read from vipe stdout: " + err.Error())
+				os.Exit(1)
+			}
+			if err := vipeCmd.Wait(); err != nil {
+				slog.Error("Failed to wait for vipe: " + err.Error())
+				os.Exit(1)
+			}
+			scanner := bufio.NewScanner(os.Stdin)
+			fmt.Print("Upload the edited content? (Y/n)")
+			if scanner.Scan() {
+				if scanner.Text() == "n" || scanner.Text() == "N" {
+					slog.Debug("Upload canceled by user")
+					os.Exit(0)
+				}
+			}
+
+			key, secret, serverAddr, err := upload.UploadFile(editedContent, server)
+			if err != nil {
+				slog.Error("Upload failed: " + err.Error())
+				os.Exit(1)
+			}
+			outputAndExit(serverAddr, key, secret)
 		}
 
 		// No stdin, check if file is provided
